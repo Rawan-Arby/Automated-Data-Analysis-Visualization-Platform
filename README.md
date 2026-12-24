@@ -8,7 +8,7 @@ A modular, dataset-independent **Python + Streamlit** web application built for 
 
 ## Documentation & Presentation
 
-- **[Project Documentation (PDF)](docs/Data_Quality_Studio_Project_Documentation.pdf)** — Full technical reference covering architecture, engines, application views, Q1–Q22 insights, setup, and automated testing.
+- **[Project Documentation (PDF)](docs/Data Quality Studio Project Documentation.pdf)** — Full technical reference covering architecture, engines, application views, Q1–Q22 insights, setup, and automated testing.
 - **[Presentation Slides (PPTX)](docs/data-quality-studio-presentation.pptx)** — Visual slide deck summarizing the problem, system design, pipeline, features, and outcomes.
 
 ---
