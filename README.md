@@ -1,36 +1,67 @@
 # Automated Data Analysis & Visualization Platform (Data Quality Studio)
 
-A modular, dataset-independent **Python + Streamlit** web application built for **Software Quality** and exploratory data workflows. Upload **any CSV or Excel file** without modifying source code — and when **`StackOverflow_Developer_Survey_2026_Dataset.xlsx`** (or any matching survey schema) is loaded, the platform automatically unlocks tailored **Q1–Q22 survey insights**.
+A modular, dataset-independent **Python + Streamlit** web application built for **Software Quality** and exploratory data analysis workflows. Upload **any CSV or Excel file** without modifying source code — and when **`StackOverflow_Developer_Survey_2026_Dataset.xlsx`** (or any matching survey schema) is loaded, the platform automatically unlocks tailored **Q1–Q22 survey insights**.
 
-## Features
+**Tech Stack:** Python · Streamlit · Pandas · Plotly · scikit-learn · ReportLab · pytest
 
-- **English Info-Nav Banner on Every Page** — A clean, compact step indicator, breadcrumb trail, plain-English description, and output tags displayed at the top of every section.
-- **Dataset-Independent Core** — Works dynamically on any CSV/XLSX dataset; detects `Student Dataset` automatically for multi-sheet Excel workbooks.
-- **Data Quality & Hash Calculator** — Calculates SHA-256, SHA-1, and MD5 digests, flags hidden missing placeholders (e.g., `Unknown`, `N/A`, `Prefer not to say`), counts duplicates, detects semicolon-delimited multi-value fields, and computes an overall Quality Score (0–100).
-- **Safe Non-Destructive Cleaning** — Preserves the original uploaded DataFrame so you can trim whitespace, normalize hidden NaNs, standardize casing, drop duplicates/columns, impute missing values, cap/remove IQR outliers, convert dtypes, review a numbered Cleaning Log, or reset anytime.
-- **EDA & Interactive Plotly Visuals** — Numeric summaries (skewness, kurtosis, IQR/Z-score outliers), categorical profiling with entropy, Pearson/Spearman/Kendall correlations, multi-value field explosions, and interactive charts.
-- **Leak-Free ML Preprocessing** — `scikit-learn` `ColumnTransformer` pipelines fitted strictly on `X_train` and transformed onto `X_test`, optional stratification, baseline sanity check (LogisticRegression / Ridge), processed CSV downloads, and serialized `.pkl` pipeline export.
-- **Multi-Format Exports** — Download cleaned CSV (UTF-8 BOM), styled multi-sheet Excel audit workbook (`.xlsx`), self-contained HTML5 report, formatted PDF report (via ReportLab), and JSON/TXT cleaning log.
-- **Stack Overflow 2026 Insights (Q1–Q22)** — Flexible column-alias mapper covering Overview, Quality, Demographics, Education/Employment, Experience, Roles, Compensation, Technologies (multi-value), AI Usage, Job Satisfaction, and Executive Summary. Gracefully skips when unrelated datasets are loaded.
-- **Automated Test Suite (`pytest`)** — Standalone unit tests covering all five engines on both a synthetic Stack Overflow survey fixture and a generic sales dataset.
+---
+
+## Documentation & Presentation
+
+- **[Project Documentation (PDF)](docs/Data_Quality_Studio_Project_Documentation.pdf)** — Full technical reference covering architecture, engines, application views, Q1–Q22 insights, setup, and automated testing.
+- **[Presentation Slides (PPTX)](docs/data-quality-studio-presentation.pptx)** — Visual slide deck summarizing the problem, system design, pipeline, features, and outcomes.
+
+---
+
+## Key Features
+
+- **Dataset-Independent Core** — Dynamically handles any uploaded CSV or Excel workbook; automatically selects the `Student Dataset` sheet in multi-sheet Excel workbooks.
+- **English Info-Nav Banner on Every Page** — Displays a compact step indicator, breadcrumb trail, plain-English section description, and output tags at the top of each view.
+- **Data Quality Audit & Hashing** — Computes **SHA-256**, **SHA-1**, and **MD5** digests, detects hidden missing placeholders (e.g., `Unknown`, `N/A`, `Prefer not to say`), counts duplicates, identifies semicolon-delimited multi-value fields, and calculates an overall **Quality Score (0–100)**.
+- **Non-Destructive Data Cleaning** — Keeps the original uploaded DataFrame untouched so you can trim whitespace, normalize hidden NaNs, standardize casing, drop duplicates/columns, impute missing values, cap or remove IQR outliers, convert dtypes, review a numbered **Cleaning Log**, or reset anytime.
+- **EDA & Interactive Plotly Visuals** — Generates numeric summaries (skewness, kurtosis, IQR/Z-score outliers), categorical profiling with entropy, Pearson/Spearman/Kendall correlations, multi-value field explosions, and interactive charts.
+- **Leak-Free ML Preprocessing** — Uses `scikit-learn` `ColumnTransformer` pipelines fitted strictly on `X_train` and transformed onto `X_test`, with optional stratification, baseline model sanity checks (`LogisticRegression` / `Ridge`), processed CSV downloads, and serialized `.pkl` pipeline export.
+- **Multi-Format Exports** — Downloads cleaned CSV (**UTF-8 BOM**), styled multi-sheet Excel audit workbook (`.xlsx`), self-contained HTML5 report, formatted PDF report (**ReportLab**), and JSON/TXT cleaning logs.
+- **Stack Overflow 2026 Insights (Q1–Q22)** — Uses a flexible column-alias mapper covering Overview, Quality, Demographics, Education/Employment, Experience, Roles, Compensation, Technologies (multi-value), AI Usage, Job Satisfaction, and Executive Summary. Gracefully skips when unrelated datasets are loaded.
+- **Automated Test Suite (`pytest`)** — Standalone unit tests covering all five core engines using both a synthetic Stack Overflow survey fixture and a generic sales dataset.
+
+---
+
+## Application Workflow
+
+| Step | Page | Purpose |
+| :---: | :--- | :--- |
+| **1** | **Dashboard** | Upload CSV/Excel, view KPIs, quality score, hashes, and column audit |
+| **2** | **Data Explorer** | Filter, search, sort, and inspect raw rows, schema, and multi-value tokens |
+| **3** | **Data Cleaning** | Apply safe one-click or targeted fixes with a full cleaning history log |
+| **4** | **EDA** | Numeric stats, categorical entropy, correlations, outliers, and multi-value splits |
+| **5** | **Visualization** | Build interactive histograms, box plots, bar charts, scatter plots, and grouped visuals |
+| **6** | **Preprocessing** | Run leak-free train/test split, imputation, encoding, scaling, and baseline sanity checks |
+| **7** | **Export Reports** | Export CSV, multi-sheet Excel, HTML5 report, PDF summary, and cleaning logs |
+| **8** | **Survey Insights (Q1–Q22)** | Answer Q1–Q22 automatically when Stack Overflow 2026 columns are detected |
+
+---
 
 ## Project Structure
 
 ```text
 so2026-data-quality-studio/
-├── app.py
-├── requirements.txt
-├── pytest.ini
+├── app.py                              # Main Streamlit entry point & navigation
+├── requirements.txt                    # Python dependencies
+├── pytest.ini                          # Pytest configuration
 ├── .gitignore
 ├── README.md
-├── engines/
+├── docs/                               # Documentation & presentation artifacts
+│   ├── project_documentation.pdf
+│   └── presentation.pdf
+├── engines/                            # Core modular backend logic
 │   ├── __init__.py
 │   ├── data_quality_engine.py
 │   ├── eda_engine.py
 │   ├── preprocessing_engine.py
 │   ├── export_engine.py
 │   └── stackoverflow_insights.py
-├── views/
+├── views/                              # Streamlit page views & UI components
 │   ├── __init__.py
 │   ├── ui_components.py
 │   ├── data_upload_view.py
@@ -38,22 +69,36 @@ so2026-data-quality-studio/
 │   ├── preprocess_view.py
 │   ├── export_view.py
 │   └── stackoverflow_view.py
-├── tests/
+├── tests/                              # Offline unit tests with in-memory fixtures
 │   ├── conftest.py
 │   ├── test_data_quality_engine.py
 │   ├── test_eda_engine.py
 │   ├── test_preprocessing_engine.py
 │   ├── test_export_engine.py
 │   └── test_stackoverflow_insights.py
-├── data/
+├── data/                               # Local datasets (large raw files ignored by Git)
 │   └── .gitkeep
-└── reports/
+└── reports/                            # Generated HTML/PDF/Excel report outputs
     └── .gitkeep
 ```
 
+---
+
+## Dataset Note
+
+Raw survey spreadsheets (`data/*.xlsx` and `data/*.csv`) are excluded via `.gitignore` to keep the repository lightweight. To run the tailored survey insights locally, upload `StackOverflow_Developer_Survey_2026_Dataset.xlsx` (**`Student Dataset`** sheet: 10,080 rows × 24 columns) through **1. Dashboard** — or upload any other CSV/Excel file to use the general-purpose studio.
+
+---
+
 ## Quick Start (Windows / Git Bash / PowerShell)
 
-1. **Create and activate a virtual environment (optional but recommended):**
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/Rawan-Arby/so2026-data-quality-studio.git](https://github.com/Rawan-Arby/so2026-data-quality-studio.git)
+   cd so2026-data-quality-studio
+   ```
+
+2. **Create and activate a virtual environment (recommended):**
    ```bash
    python -m venv .venv
    # PowerShell:
@@ -62,18 +107,20 @@ so2026-data-quality-studio/
    source .venv/Scripts/activate
    ```
 
-2. **Install dependencies:**
+3. **Install dependencies:**
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Run the Streamlit app:**
+4. **Launch the Streamlit app:**
    ```bash
    streamlit run app.py
    ```
 
-4. **Upload your dataset:**
+5. **Upload a dataset:**
    Open **1. Dashboard** and upload `StackOverflow_Developer_Survey_2026_Dataset.xlsx` (or any CSV/Excel file). Multi-sheet workbooks containing `Student Dataset` select it automatically.
+
+---
 
 ## Running Automated Tests
 
@@ -81,17 +128,16 @@ so2026-data-quality-studio/
 pytest
 ```
 
-All tests use standalone in-memory fixtures in `tests/conftest.py`, so `pytest` runs offline without needing the external Excel file.
+For verbose output:
 
-## Application Pages
+```bash
+pytest -v
+```
 
-| Step | Page | Purpose |
-| --- | --- | --- |
-| 1 | Dashboard | Upload CSV/Excel, view KPIs, quality score, hashes, and column audit |
-| 2 | Data Explorer | Filter, search, sort, inspect raw rows, schema, and multi-value tokens |
-| 3 | Data Cleaning | Apply safe one-click or targeted fixes with a full cleaning history log |
-| 4 | EDA | Numeric stats, categorical entropy, correlations, outliers, multi-value splits |
-| 5 | Visualization | Build interactive histograms, box plots, bars, scatter, and group charts |
-| 6 | Preprocessing | Run leak-free train/test split, imputation, encoding, scaling, and baseline check |
-| 7 | Export Reports | Export CSV, multi-sheet Excel, HTML5 report, PDF summary, and logs |
-| 8 | Survey Insights (Q1–Q22) | Answer Q1–Q22 when Stack Overflow 2026 columns are detected |
+All tests use standalone in-memory fixtures in `tests/conftest.py`, so `pytest` runs completely offline without requiring the external Excel dataset.
+
+---
+
+## Author
+
+**Rawan Arby** — [@Rawan-Arby](https://github.com/Rawan-Arby)
