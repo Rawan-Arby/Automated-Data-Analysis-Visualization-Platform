@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Local datasets & generated reports
+data/*.csv
+data/*.xlsx
+data/*.xls
+reports/*.pdf
+reports/*.html
+reports/*.xlsx
+reports/*.csv
+reports/*.json
+reports/*.txt
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
